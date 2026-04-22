@@ -3,7 +3,8 @@ import java.net.ServerSocket;
 import java.net.Socket;
 
 public class Main {
-  public static void main(String[] args){
+    private static final String PONG = "+PONG\r\n";
+    public static void main(String[] args){
     // You can use print statements as follows for debugging, they'll be visible when running tests.
     System.out.println("Logs from your program will appear here!");
 
@@ -18,7 +19,7 @@ public class Main {
           serverSocket.setReuseAddress(true);
           // Wait for connection from client.
           clientSocket = serverSocket.accept();
-          clientSocket.getOutputStream().write("+PONG\r\n".getBytes());
+          clientSocket.getOutputStream().write(PONG.getBytes());
           clientSocket.getOutputStream().flush();
         } catch (IOException e) {
           System.out.println("IOException: " + e.getMessage());
