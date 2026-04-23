@@ -1,7 +1,3 @@
 *.jar
 target/
 .idea/
-your_program.sh
-.vscode/
-.metals/
-.codecrafters/
